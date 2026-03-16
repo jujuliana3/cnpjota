@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta de CNPJ</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f5f5f5;
+    }
+    h1 {
+      color: #333;
+    }
+    form {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 600px;
+      margin-bottom: 20px;
+      box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #007BFF;
+      color: #fff;
+      border: none;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .result {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 600px;
+      box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>Consulta de CNPJ</h1>
+  <form id="consultaForm">
+    <label for="tipoBusca">Tipo de busca:</label>
+    <select id="tipoBusca" required>
+      <option value="">Selecione</option>
+      <option value="cnpj">CNPJ</option>
+      <option value="razaoSocial">Razão Social</option>
+      <option value="nomeFantasia">Nome Fantasia</option>
+      <option value="atividadePrincipal">Atividade Principal</option>
+      <option value="capitalSocial">Capital Social</option>
+      <option value="endereco">Endereço</option>
+      <option value="telefone">Telefone</option>
+    </select>
+
+    <label for="valorBusca">Digite o valor:</label>
+    <input type="text" id="valorBusca" required>
+
+    <button type="submit">Buscar</button>
+  </form>
+
+  <div id="resultado" class="result" style="display:none;">
+    <h2>Resultado da Consulta</h2>
+    <pre id="dados"></pre>
+  </div>
+
+  <script>
+    document.getElementById('consultaForm').addEventListener('submit', async function(event) {
+      event.preventDefault();
+
+      const tipoBusca = document.getElementById('tipoBusca').value;
+      const valorBusca = document.getElementById('valorBusca').value;
+
+      // Simulando uma chamada API (substitua pelo endpoint real)
+      const urlSimulada = `https://api.exemplo.com/cnpj?tipo=${tipoBusca}&valor=${encodeURIComponent(valorBusca)}`;
+
+      try {
+        // Para demonstração, vamos criar dados fictícios
+        const dadosSimulados = {
+          cnpj: "12.345.678/0001-90",
+          razaoSocial: "Empresa Exemplo LTDA",
+          nomeFantasia: "Exemplo",
+          atividadePrincipal: "Desenvolvimento de Software",
+          capitalSocial: "R$ 100.000,00",
+          endereco: "Rua Exemplo, 123, São Paulo - SP",
+          telefone: "(11) 1234-5678"
+        };
+
+        // Simular delay de API
+        await new Promise(resolve => setTimeout(resolve, 500));
+
+        document.getElementById('resultado').style.display = 'block';
+        document.getElementById('dados').textContent = JSON.stringify(dadosSimulados, null, 2);
+
+      } catch (error) {
+        alert("Erro ao consultar CNPJ: " + error.message);
+      }
+    });
+  </script>
+</body>
+</html>
